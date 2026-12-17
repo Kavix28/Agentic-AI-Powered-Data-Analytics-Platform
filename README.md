@@ -5,8 +5,9 @@
 An enterprise-oriented, AI-powered Data Analyst workspace built with **FastAPI**, **DuckDB**, **SQLGlot**, **LangGraph**, **React**, **TypeScript**, **Tailwind CSS**, and **Plotly.js**. Users can upload one or more CSV datasets, inspect inferred schemas and data quality, ask natural-language analytical questions backed by real SQL computations, explore interactive Plotly visualizations, investigate explainable statistical anomalies, generate automatic dashboards and multi-format reports, and export reproducible evidence.
 
 > **Repository:** https://github.com/Kavix28/Agentic-AI-Powered-Data-Analytics-Platform
+> **Demo Video (28s):** [Watch / Download `datalens-ai-demo.mp4` (Release v1.0.0)](https://github.com/Kavix28/Agentic-AI-Powered-Data-Analytics-Platform/releases/download/v1.0.0/datalens-ai-demo.mp4) • [Implementation Notes](docs/IMPLEMENTATION_NOTES.md)
 >
-> **Delivery Status:** Phase 6 & 6.1 Deployment Verification Complete — **`112/112` Backend Pytest (`89%` line coverage, `0` `pip-audit` CVEs across `83` packages)** • **`23/23` Frontend Vitest (`0` `npm audit` CVEs across `396` packages)** • **Standalone Eval (`16/16` offline, `18/18` across 3x host Ollama + `6/6` containerized live Ollama `qwen3.5:4b`)** • **Verified Docker Compose Build, Healthy Containers, `16/16` Nginx Proxy Smoke, Named-Volume Persistence & Live Browser E2E** • **GitHub Actions CI (`.github/workflows/ci.yml`)**.
+> **Delivery Status:** Phase 6, 6.1 & Final Release Complete — **`112/112` Backend Pytest (`89%` line coverage, `0` `pip-audit` CVEs across `83` packages)** • **`23/23` Frontend Vitest (`0` `npm audit` CVEs across `396` packages)** • **Standalone Eval (`16/16` offline mock, `18/18` across 3x host Ollama + `6/6` containerized live Ollama `qwen3.5:4b`)** • **Verified Docker Compose Build, Healthy Containers, `16/16` Nginx Proxy Smoke, Named-Volume Persistence & Live Browser E2E** • **GitHub Actions CI (`.github/workflows/ci.yml`)**.
 
 ---
 
@@ -222,7 +223,7 @@ Runs automatically on pushes and pull requests to `main` under minimal `permissi
 | View | Preview |
 |---|---|
 | **Automatic Dashboard (Dark Theme + KPIs + Insights)** | ![Dashboard Dark](docs/screenshots/dashboard-dark.png) |
-| **Automatic Dashboard (Light Theme + Filtered `region = North`)** | ![Dashboard Light](docs/screenshots/dashboard-light.png) |
+| **Automatic Dashboard (Light Theme + KPIs + Insights)** | ![Dashboard Light](docs/screenshots/dashboard-light.png) |
 | **AI Analyst (`EX-03` Live Underperformance + SQL)** | ![AI Analyst Dark](docs/screenshots/analyst-dark.png) |
 | **Plotly Bar Chart, Result Table & Analytical Evidence** | ![Plotly Chart and Evidence](docs/screenshots/chart-and-evidence.png) |
 | **Multi-File SVG Relationship Explorer & Join Preview** | ![Relationships Explorer](docs/screenshots/relationships.png) |
@@ -234,18 +235,28 @@ Runs automatically on pushes and pull requests to `main` under minimal `permissi
 
 ---
 
-## Demo Video
+## Demo Video & Release
 
-- **Status:** A 10–30 second feature walkthrough video showcasing multi-CSV upload, automatic dashboard generation, conversational `EX-01`–`EX-06` SQL/chart/anomaly analysis, and PDF report export is scheduled as the final submission packaging step (`[Demo Video Link Pending Recording]`).
+- **Direct MP4 (`1280×720`, `30 FPS`, `28.03s`):** https://github.com/Kavix28/Agentic-AI-Powered-Data-Analytics-Platform/releases/download/v1.0.0/datalens-ai-demo.mp4
+- **GitHub Release (`v1.0.0`):** https://github.com/Kavix28/Agentic-AI-Powered-Data-Analytics-Platform/releases/tag/v1.0.0
+- **Coverage & Transparency Note:** Recorded live against the containerized Docker Compose production stack (`http://localhost:3000`, Ollama `qwen3.5:4b`) walking through branding/workspace, multi-CSV sample upload & schema inference, grounded NLQ + Plotly charts (`EX-01`–`EX-03`), expanded DuckDB SQL + display Pandas + evidence, automatic KPI dashboard, deduplicated anomaly detection, and verified PDF report download. Silent LLM waiting spans (`14.3s` actual live `qwen3.5:4b` inference wait on `EX-01`) were transparently trimmed and labeled on screen to fit the 10–30 second submission window without misrepresenting real inference latency.
 
 ---
 
 ## Assumptions, Implementation Notes & Known Limitations
 
+For a recruiter-focused architectural and verification summary, see [Implementation Notes](docs/IMPLEMENTATION_NOTES.md).
+
 1. **Workspace Authentication Model:** Per `assignment.pdf`, multi-user RBAC login is optional; isolation uses server-generated `sess_<32-hex>` IDs verified with SHA-256 hashed `X-Session-Token` headers (`sec_<48-hex>`).
-2. **In-Process DuckDB Bounds:** DuckDB runs in-process inside the backend container bounded by `lock_configuration=true`, `enable_external_access=false`, `memory_limit`, `threads`, and interrupt timers rather than per-query OS containers.
-3. **Docker Runtime & CI Scope:** On Windows 11 with Docker Desktop `4.98.0` (WSL 2 backend), `hello-world`, `datalensai-backend` & `datalensai-frontend` multi-stage image builds, healthy Compose startup (mock & production Ollama modes), `16/16` `scripts/docker_smoke_test.py` checks, container-to-host Ollama `6/6` live evaluation, isolated named-volume persistence across container recreation, and live Edge Chromium browser E2E (`0` errors) all passed locally; GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs automated backend, frontend, and Linux Docker Compose verification on push/PR to `main`.
-4. **LLM Variability:** While `verify_narrative_grounding` catches numerical, entity-value, scale, negative-sign, truncation, and comparative month-alias mismatches and swaps in deterministic summaries when triggered, small local models can still vary in SQL phrasing; validated SQL, filters, and data tables remain inspectable on every response.
+2. **In-Process DuckDB & Pandas Bounds:** DuckDB runs in-process inside the backend container bounded by `lock_configuration=true`, `enable_external_access=false`, `memory_limit`, `threads`, and interrupt timers rather than per-query OS containers. Generated Pandas snippets are display-only; arbitrary LLM-generated Python is never executed.
+3. **LLM Mode Boundaries & CI Scope:** `MockLLMProvider` (`APP_ENV=test` / explicit opt-in) provides deterministic offline verification (`16/16`), while live end-to-end inference was verified with local Ollama `qwen3.5:4b` (`18/18` host, `6/6` containerized). Google Gemini and OpenAI adapters passed mocked unit tests and await user-supplied keys for live execution. GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) verifies `backend`, `frontend`, and Linux Docker Compose smoke checks on pushes and PRs to `main`.
+4. **LLM Variability:** While `verify_narrative_grounding` catches numerical, entity-value, scale, negative-sign, truncation, and comparative month-alias mismatches and swaps in deterministic summaries when triggered, small local models can still vary in SQL phrasing and analytical outputs should not be assumed universally error-free; validated SQL, filters, and data tables remain inspectable on every response.
+
+---
+
+## Author
+
+- **Kavyansh Kapoor** — GitHub: [@Kavix28](https://github.com/Kavix28)
 
 ---
 

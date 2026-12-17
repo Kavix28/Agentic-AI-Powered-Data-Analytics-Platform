@@ -56,3 +56,6 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Demo video binaries (published via GitHub Releases)
+docs/demo/*.mp4
