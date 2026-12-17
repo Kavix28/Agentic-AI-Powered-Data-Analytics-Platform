@@ -1,0 +1,9 @@
+product_id,product_name,category,subcategory,unit_cost
+P001,CloudDock Pro Station,Electronics,Docking,140.00
+P002,ErgoMesh Executive Chair,Furniture,Seating,190.00
+P003,UltraWide 34 Monitor,Electronics,Displays,280.00
+P004,Acoustic Desk Panel Set,Furniture,Workspace,65.00
+P005,SmartHub Conference Kit,Electronics,Audio/Video,160.00
+P006,Modular Storage Cabinet,Furniture,Storage,110.00
+P007,Legacy Thermal Printer,Office Supplies,Printing,120.00
+P008,Basic Desk Lamp,Office Supplies,Lighting,28.00

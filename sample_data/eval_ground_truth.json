@@ -1,0 +1,245 @@
+{
+  "seed": 42,
+  "dataset_counts": {
+    "sales_rows": 158,
+    "customers_rows": 15,
+    "products_rows": 8,
+    "sales_with_quality_issues_rows": 32
+  },
+  "formulas": {
+    "revenue": "round(quantity * unit_price * (1 - discount), 2)",
+    "cost": "round(quantity * unit_cost, 2)",
+    "profit": "round(revenue - cost, 2)"
+  },
+  "overall_totals": {
+    "total_revenue": 289592.3,
+    "total_profit": 111557.3,
+    "order_count": 158
+  },
+  "ex_01_highest_revenue_region": {
+    "top_region": "North",
+    "top_revenue": 215956.2,
+    "ranking": [
+      {
+        "region": "North",
+        "total_revenue": 215956.2,
+        "order_count": 85
+      },
+      {
+        "region": "West",
+        "total_revenue": 30680.25,
+        "order_count": 24
+      },
+      {
+        "region": "South",
+        "total_revenue": 24106.65,
+        "order_count": 25
+      },
+      {
+        "region": "East",
+        "total_revenue": 18849.2,
+        "order_count": 24
+      }
+    ]
+  },
+  "ex_02_monthly_sales_trends": [
+    {
+      "month": "2025-01",
+      "total_revenue": 16641.2,
+      "order_count": 8
+    },
+    {
+      "month": "2025-02",
+      "total_revenue": 10867.0,
+      "order_count": 9
+    },
+    {
+      "month": "2025-03",
+      "total_revenue": 11023.65,
+      "order_count": 10
+    },
+    {
+      "month": "2025-04",
+      "total_revenue": 14342.6,
+      "order_count": 11
+    },
+    {
+      "month": "2025-05",
+      "total_revenue": 17218.2,
+      "order_count": 12
+    },
+    {
+      "month": "2025-06",
+      "total_revenue": 15127.3,
+      "order_count": 12
+    },
+    {
+      "month": "2025-07",
+      "total_revenue": 17548.65,
+      "order_count": 11
+    },
+    {
+      "month": "2025-08",
+      "total_revenue": 14249.75,
+      "order_count": 13
+    },
+    {
+      "month": "2025-09",
+      "total_revenue": 20071.0,
+      "order_count": 14
+    },
+    {
+      "month": "2025-10",
+      "total_revenue": 25508.65,
+      "order_count": 17
+    },
+    {
+      "month": "2025-11",
+      "total_revenue": 90230.3,
+      "order_count": 20
+    },
+    {
+      "month": "2025-12",
+      "total_revenue": 36764.0,
+      "order_count": 21
+    }
+  ],
+  "ex_03_underperforming_products": {
+    "metric": "Ascending total_profit (products with negative or lowest cumulative profit)",
+    "underperforming_ids": [
+      "P007",
+      "P008"
+    ],
+    "ranking_ascending_by_profit": [
+      {
+        "product_id": "P007",
+        "product_name": "Legacy Thermal Printer",
+        "category": "Office Supplies",
+        "total_revenue": 2561.0,
+        "total_cost": 5280.0,
+        "total_profit": -2719.0,
+        "order_count": 8,
+        "total_units": 44
+      },
+      {
+        "product_id": "P008",
+        "product_name": "Basic Desk Lamp",
+        "category": "Office Supplies",
+        "total_revenue": 532.1,
+        "total_cost": 560.0,
+        "total_profit": -27.9,
+        "order_count": 10,
+        "total_units": 20
+      },
+      {
+        "product_id": "P001",
+        "product_name": "CloudDock Pro Station",
+        "category": "Electronics",
+        "total_revenue": 25166.4,
+        "total_cost": 15960.0,
+        "total_profit": 9206.4,
+        "order_count": 19,
+        "total_units": 114
+      },
+      {
+        "product_id": "P004",
+        "product_name": "Acoustic Desk Panel Set",
+        "category": "Furniture",
+        "total_revenue": 22567.5,
+        "total_cost": 12545.0,
+        "total_profit": 10022.5,
+        "order_count": 25,
+        "total_units": 193
+      },
+      {
+        "product_id": "P002",
+        "product_name": "ErgoMesh Executive Chair",
+        "category": "Furniture",
+        "total_revenue": 37869.2,
+        "total_cost": 22990.0,
+        "total_profit": 14879.2,
+        "order_count": 17,
+        "total_units": 121
+      },
+      {
+        "product_id": "P006",
+        "product_name": "Modular Storage Cabinet",
+        "category": "Furniture",
+        "total_revenue": 37797.9,
+        "total_cost": 20900.0,
+        "total_profit": 16897.9,
+        "order_count": 31,
+        "total_units": 190
+      },
+      {
+        "product_id": "P005",
+        "product_name": "SmartHub Conference Kit",
+        "category": "Electronics",
+        "total_revenue": 52472.6,
+        "total_cost": 31200.0,
+        "total_profit": 21272.6,
+        "order_count": 27,
+        "total_units": 195
+      },
+      {
+        "product_id": "P003",
+        "product_name": "UltraWide 34 Monitor",
+        "category": "Electronics",
+        "total_revenue": 110625.6,
+        "total_cost": 68600.0,
+        "total_profit": 42025.6,
+        "order_count": 21,
+        "total_units": 245
+      }
+    ]
+  },
+  "ex_04_top_five_customers": [
+    {
+      "customer_id": "C001",
+      "customer_name": "Northstar Logistics Ltd",
+      "customer_segment": "Enterprise",
+      "total_revenue": 112609.65,
+      "order_count": 24
+    },
+    {
+      "customer_id": "C004",
+      "customer_name": "Apex Healthcare Systems",
+      "customer_segment": "Enterprise",
+      "total_revenue": 63854.3,
+      "order_count": 29
+    },
+    {
+      "customer_id": "C007",
+      "customer_name": "Summit Financial Partners",
+      "customer_segment": "Enterprise",
+      "total_revenue": 33759.4,
+      "order_count": 18
+    },
+    {
+      "customer_id": "C002",
+      "customer_name": "Vanguard Retail Group",
+      "customer_segment": "Enterprise",
+      "total_revenue": 21517.6,
+      "order_count": 13
+    },
+    {
+      "customer_id": "C010",
+      "customer_name": "Pacific Horizon Media",
+      "customer_segment": "Enterprise",
+      "total_revenue": 13791.7,
+      "order_count": 12
+    }
+  ],
+  "ex_06_injected_anomalies": [
+    {
+      "order_id": "ORD-1157",
+      "reason": "Extreme bulk quantity (120 units) producing anomalous revenue spike",
+      "revenue": 54720.0
+    },
+    {
+      "order_id": "ORD-1158",
+      "reason": "Extreme discount (65%) on Legacy Thermal Printer yielding deep negative profit",
+      "profit": -2235.0
+    }
+  ]
+}

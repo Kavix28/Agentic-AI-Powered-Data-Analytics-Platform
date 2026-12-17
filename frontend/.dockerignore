@@ -1,0 +1,9 @@
+node_modules
+dist
+.vite
+coverage
+*.tsbuildinfo
+.env
+.env.*
+src/**/*.test.ts
+src/**/*.test.tsx

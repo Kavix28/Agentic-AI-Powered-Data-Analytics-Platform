@@ -1,0 +1,14 @@
+.git
+.venv
+backend/.venv
+backend/data
+frontend/node_modules
+frontend/dist
+.tools
+eval/results
+docs
+screenshots
+assignment.pdf
+.env
+.env.*
+!.env.example

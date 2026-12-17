@@ -1,0 +1,5 @@
+sensor_id,facility_zone,vibration_hz,temp_c
+SNS-01,North Wing,42.5,24.1
+SNS-02,South Wing,44.0,25.4
+SNS-03,West Annex,41.8,23.9
+SNS-04,East Bay,43.2,24.8

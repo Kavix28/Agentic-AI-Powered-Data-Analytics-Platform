@@ -1,0 +1,16 @@
+customer_id,customer_name,customer_segment,city,region,signup_date
+C001,Northstar Logistics Ltd,Enterprise,Manchester,North,2022-03-14
+C002,Vanguard Retail Group,Enterprise,Leeds,North,2022-07-09
+C003,Crestline Tech Co,Mid-Market,Bristol,West,2023-01-21
+C004,Apex Healthcare Systems,Enterprise,Liverpool,North,2022-11-03
+C005,Harborlight Studio,SMB,Cardiff,West,2023-06-18
+C006,Oakridge Manufacturing,Mid-Market,Birmingham,South,2023-04-11
+C007,Summit Financial Partners,Enterprise,Newcastle,North,2022-09-25
+C008,Brightpath Education,SMB,Brighton,South,2024-02-02
+C009,Eastgate Supply Corp,Mid-Market,Norwich,East,2023-08-19
+C010,Pacific Horizon Media,Enterprise,Bath,West,2023-02-27
+C011,Riverstone Builders,SMB,Southampton,South,2024-01-15
+C012,Fenland Foods Ltd,SMB,Cambridge,East,2024-03-29
+C013,Pennine Engineering,Mid-Market,Sheffield,North,2023-05-06
+C014,Solent Marine Services,Mid-Market,Portsmouth,South,2023-10-12
+C015,Broadland Retail Co,SMB,Ipswich,East,2024-04-08

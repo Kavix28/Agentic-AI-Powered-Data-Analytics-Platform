@@ -1,0 +1,58 @@
+# Assignment document (confidential / non-redistributable)
+assignment.pdf
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Node / Frontend build artifacts
+node_modules/
+frontend/dist/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+coverage/
+
+# Runtime storage, databases, logs, portable toolchains, and uploaded user datasets
+# (Keep sample_data/ tracked as a repository deliverable)
+.tools/
+data/uploads/
+data/sessions/
+backend/data/
+uploads/
+*.sqlite
+*.sqlite3
+*.db
+*.duckdb
+*.duckdb.wal
+logs/
+*.log
+tmp/
+*.tmp
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

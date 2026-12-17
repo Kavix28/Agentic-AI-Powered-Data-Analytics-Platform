@@ -1,0 +1,7 @@
+run_index,benchmark_id,category,provider,model,mode,sql_valid,sql_executed,numerical_correct,semantic_correct,narrative_grounding_correct,entity_value_correct,ranking_correct,chart_suitable,follow_up_correct,anomaly_precision,anomaly_recall,security_rejected,cache_hit,retry_count,latency_ms,end_to_end_passed,failure_reasons
+1,EX-01,assignment,ollama,qwen3.5:4b,live,True,True,True,True,True,True,True,True,,,,,False,0,27272.16,True,
+1,EX-02,assignment,ollama,qwen3.5:4b,live,True,True,True,True,True,True,True,True,,,,,False,0,22381.27,True,
+1,EX-03,assignment,ollama,qwen3.5:4b,live,True,True,True,True,True,True,True,True,,,,,False,1,22368.56,True,
+1,EX-04,assignment,ollama,qwen3.5:4b,live,True,True,True,True,True,True,True,True,,,,,False,0,21803.16,True,
+1,EX-05,assignment,ollama,qwen3.5:4b,live,True,True,True,True,True,True,True,,True,,,,False,0,5523.91,True,
+1,EX-06,assignment,ollama,qwen3.5:4b,live,,,True,True,True,True,True,,,0.4,1.0,,False,0,21561.29,True,
