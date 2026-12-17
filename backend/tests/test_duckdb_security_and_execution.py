@@ -218,8 +218,9 @@ def test_duckdb_query_timeout_interrupts_execution(tmp_path: Path) -> None:
         sess = client.post("/api/v1/sessions").json()
         sid = sess["session_id"]
         hdrs = {"X-Session-ID": sid, "X-Session-Token": sess["access_token"]}
-        # 120 rows with constant key -> 4-way join explodes to 120^4 = 207M rows, forcing >1s
-        big_rows = "k,v\n" + ("1,1\n" * 120)
+        # 500 rows with constant key -> 4-way join + expression sum explodes to 500^4 = 62.5B rows,
+        # reliably exceeding 1s on fast Linux CI runners so con.interrupt() enforces QUERY_TIMEOUT
+        big_rows = "k,v\n" + ("1,1\n" * 500)
         up = client.post(
             f"/api/v1/sessions/{sid}/datasets",
             headers=hdrs,
@@ -230,7 +231,7 @@ def test_duckdb_query_timeout_interrupts_execution(tmp_path: Path) -> None:
             app.state.duckdb_engine.execute_query(
                 sid,
                 (
-                    "SELECT COUNT(*) AS c FROM heavy a "
+                    "SELECT SUM(a.v + b.v + c.v + d.v) AS total_v FROM heavy a "
                     "JOIN heavy b ON a.k = b.k "
                     "JOIN heavy c ON b.k = c.k "
                     "JOIN heavy d ON c.k = d.k"
